@@ -6,6 +6,7 @@
 export const site = {
   name: 'Joseph Laji Simbeye',
   shortName: 'Joseph Simbeye',
+  otherNames: ['Joseph Simbeye', 'Joseph Mutah Simbeye'], // other names people may search
   role: 'Founder and software developer',
   location: 'Zambia',
   email: '',        // e.g. 'joseph@yourdomain.com'. Left empty = no email link is shown.

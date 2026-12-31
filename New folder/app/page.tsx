@@ -20,8 +20,27 @@ function Timeline({ title, items }: { title: string; items: typeof education }) 
 }
 
 export default function Home() {
+  const url = (site.url || process.env.URL || '').replace(/\/$/, '');
+  // Tells search engines who this page is about.
+  const profile = {
+    '@context': 'https://schema.org',
+    '@type': 'ProfilePage',
+    mainEntity: {
+      '@type': 'Person',
+      name: site.name,
+      alternateName: site.otherNames,
+      jobTitle: site.role,
+      description: `${site.name} is a founder and software developer from ${site.location}, and the founder of Alpha Blink Technologies.`,
+      url: url || undefined,
+      image: url ? `${url}/joseph-laji-simbeye.jpg` : undefined,
+      address: { '@type': 'PostalAddress', addressCountry: 'ZM' },
+      knowsAbout: services.map((s) => s.title),
+      sameAs: [site.linkedin, site.github].filter(Boolean),
+    },
+  };
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(profile).replace(/</g, '\\u003c') }} />
       <Header />
       <main id="top">
         <section className="hero">
@@ -41,8 +60,8 @@ export default function Home() {
               </div>
             </div>
             <picture className="portrait">
-              <source srcSet="/joseph.webp" type="image/webp" />
-              <img src="/joseph.jpg" alt={`Portrait of ${site.name} in a blue blazer`} width={809} height={1080} fetchPriority="high" />
+              <source srcSet="/joseph-laji-simbeye.webp" type="image/webp" />
+              <img src="/joseph-laji-simbeye.jpg" alt={`Portrait of ${site.name} in a blue blazer`} width={809} height={1080} fetchPriority="high" />
             </picture>
           </div>
         </section>
