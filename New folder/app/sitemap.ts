@@ -5,5 +5,5 @@ export const dynamic = 'force-static';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const url = (site.url || process.env.URL || '').replace(/\/$/, '');
-  return url ? [{ url: `${url}/`, images: [`${url}/joseph-laji-simbeye.jpg`] }] : [];
+  return url ? [{ url: `${url}/`, images: [`${url}/joseph-lanji-simbeye.jpg`] }] : [];
 }

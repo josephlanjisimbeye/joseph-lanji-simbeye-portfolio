@@ -4,11 +4,13 @@
 // ─────────────────────────────────────────────────────────────
 
 export const site = {
-  name: 'Joseph Laji Simbeye',
+  name: 'Joseph Lanji Simbeye',
   shortName: 'Joseph Simbeye',
   otherNames: ['Joseph Simbeye', 'Joseph Mutah Simbeye'], // other names people may search
   role: 'Founder and software developer',
   location: 'Zambia',
+  hometown: 'Mufulira, Copperbelt, Zambia',
+  companyStarted: '2024',
   email: '',        // e.g. 'joseph@yourdomain.com'. Left empty = no email link is shown.
   phone: '',        // e.g. '+260 97 0000000'. Left empty = hidden.
   cv: '',           // put cv.pdf in the "public" folder, then write '/cv.pdf'
@@ -16,6 +18,14 @@ export const site = {
   github: 'https://github.com/josephlanjisimbeye',
   linkedin: 'https://www.linkedin.com/in/joseph-mutah-simbeye-806208445/',
 };
+
+// Your biography, one paragraph per line.
+export const bio = [
+  'I’m Joseph Lanji Simbeye, a founder and software developer. I grew up in Mufulira on Zambia’s Copperbelt, and I still live there.',
+  'I studied for a Bachelor of Science in Information Systems and Business Analytics, and I hold certificates in Information Systems and Project Management.',
+  'In 2024 I started Alpha Blink Technologies. My projects include accounting information systems, the Sentinel security app and database design work.',
+  'I enjoy turning ideas into practical digital products and building systems with people in mind.',
+];
 
 export const services = [
   { title: 'Web development', detail: 'Responsive websites and web applications that work well on phones, tablets and computers.', points: ['Business and personal websites', 'Web applications', 'Database-backed systems'] },
@@ -38,14 +48,18 @@ export const toolkit = [
 ];
 
 export const projects = [
-  { name: 'Accounting Management System', type: 'Business software', status: 'Planned', description: 'A modular accounting platform covering accounts, ledgers, transactions and reporting.', tags: ['PHP', 'MySQL'], link: '' },
-  { name: 'AI and automation concepts', type: 'Research and development', status: 'Exploring', description: 'Ways intelligent tools and automation can improve everyday digital processes.', tags: ['AI', 'Automation'], link: '' },
-  { name: 'Web application projects', type: 'Web development', status: 'Ongoing', description: 'A growing collection of web work focused on practical problems and accessible experiences.', tags: ['Web', 'Interface design'], link: '' },
+  { name: 'Accounting Information Systems', type: 'Business software', status: '', description: 'Systems for organising financial information, such as accounts, ledgers, transactions and reports.', tags: ['Accounting', 'Information systems'], link: '' },
+  { name: 'Sentinel', type: 'Security application', status: '', description: 'A security app.', tags: ['Security', 'App'], link: '' },
+  { name: 'Database design systems', type: 'Data', status: '', description: 'Database design work that structures information so it can be stored and used reliably.', tags: ['Databases', 'System design'], link: '' },
 ];
 
-// These two sections stay hidden until you add something real.
-// Example: { title: 'BSc Computer Science', place: 'University name', period: '2023 to 2026', detail: '' }
-export const education: { title: string; place: string; period: string; detail: string }[] = [];
+// Add the school or provider in "place" and the years in "period" when you like.
+export const education: { title: string; place: string; period: string; detail: string }[] = [
+  { title: 'Bachelor of Science in Information Systems and Business Analytics', place: '', period: '', detail: '' },
+  { title: 'Certificate in Information Systems', place: '', period: '', detail: '' },
+  { title: 'Certificate in Project Management', place: '', period: '', detail: '' },
+];
+// This section stays hidden until you add a job.
 export const experience: { title: string; place: string; period: string; detail: string }[] = [];
 
 export const faqs = [

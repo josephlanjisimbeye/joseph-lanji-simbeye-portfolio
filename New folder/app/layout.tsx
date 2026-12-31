@@ -5,7 +5,7 @@ import './globals.css';
 import { site } from '@/data/site';
 
 const title = `${site.name} | ${site.role}`;
-const description = `Portfolio of ${site.name}, founder and software developer based in Zambia. Web development, software, automation and AI.`;
+const description = `Portfolio of ${site.name}, founder of Alpha Blink Technologies and software developer from Mufulira, Zambia. Biography, studies and projects.`;
 // Netlify sets URL to your live address while it builds.
 const url = site.url || process.env.URL;
 

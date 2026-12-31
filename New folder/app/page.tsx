@@ -1,7 +1,7 @@
 import { ArrowUpRight, Github, Linkedin, Mail, Phone } from 'lucide-react';
 import Header from '@/components/Header';
 import ContactForm from '@/components/ContactForm';
-import { site, services, process as steps, toolkit, projects, education, experience, faqs } from '@/data/site';
+import { site, services, process as steps, toolkit, projects, education, experience, faqs, bio } from '@/data/site';
 
 function Timeline({ title, items }: { title: string; items: typeof education }) {
   if (!items.length) return null;
@@ -11,7 +11,7 @@ function Timeline({ title, items }: { title: string; items: typeof education }) 
         <h2>{title}</h2>
         <ul className="rows">
           {items.map((i) => (
-            <li key={i.title + i.period}><h3>{i.title}</h3><p>{i.place}, {i.period}</p>{i.detail && <p>{i.detail}</p>}</li>
+            <li key={i.title + i.period}><h3>{i.title}</h3>{(i.place || i.period) && <p>{[i.place, i.period].filter(Boolean).join(', ')}</p>}{i.detail && <p>{i.detail}</p>}</li>
           ))}
         </ul>
       </div>
@@ -30,11 +30,12 @@ export default function Home() {
       name: site.name,
       alternateName: site.otherNames,
       jobTitle: site.role,
-      description: `${site.name} is a founder and software developer from ${site.location}, and the founder of Alpha Blink Technologies.`,
+      description: `${site.name} is a founder and software developer from Mufulira, Zambia, who started Alpha Blink Technologies in ${site.companyStarted}.`,
       url: url || undefined,
-      image: url ? `${url}/joseph-laji-simbeye.jpg` : undefined,
-      address: { '@type': 'PostalAddress', addressCountry: 'ZM' },
-      knowsAbout: services.map((s) => s.title),
+      image: url ? `${url}/joseph-lanji-simbeye.jpg` : undefined,
+      address: { '@type': 'PostalAddress', addressLocality: 'Mufulira', addressRegion: 'Copperbelt', addressCountry: 'ZM' },
+      worksFor: { '@type': 'Organization', name: 'Alpha Blink Technologies', foundingDate: site.companyStarted },
+      knowsAbout: [...services.map((s) => s.title), 'Information systems', 'Business analytics', 'Project management'],
       sameAs: [site.linkedin, site.github].filter(Boolean),
     },
   };
@@ -60,8 +61,8 @@ export default function Home() {
               </div>
             </div>
             <picture className="portrait">
-              <source srcSet="/joseph-laji-simbeye.webp" type="image/webp" />
-              <img src="/joseph-laji-simbeye.jpg" alt={`Portrait of ${site.name} in a blue blazer`} width={809} height={1080} fetchPriority="high" />
+              <source srcSet="/joseph-lanji-simbeye.webp" type="image/webp" />
+              <img src="/joseph-lanji-simbeye.jpg" alt={`Portrait of ${site.name} in a blue blazer`} width={809} height={1080} fetchPriority="high" />
             </picture>
           </div>
         </section>
@@ -70,13 +71,11 @@ export default function Home() {
           <div className="wrap split">
             <h2>About me</h2>
             <div className="prose">
-              <p className="lead">I’m {site.name}, a founder and software developer from Zambia with an interest in using technology to solve meaningful problems.</p>
-              <p>My focus spans software engineering, artificial intelligence, automation and web development. I enjoy turning ideas into practical digital products, learning new technologies and building systems with people in mind.</p>
-              <p>This portfolio is a home for my professional journey, selected work and the ideas I’m developing.</p>
+              {bio.map((text, n) => <p key={text} className={n === 0 ? 'lead' : undefined}>{text}</p>)}
               <dl className="facts">
-                <div><dt>Based in</dt><dd>{site.location}</dd></div>
+                <div><dt>Based in</dt><dd>{site.hometown}</dd></div>
                 <div><dt>Venture</dt><dd>Alpha Blink Technologies</dd></div>
-                <div><dt>Focus</dt><dd>Web, software, automation, AI</dd></div>
+                <div><dt>Focus</dt><dd>Software, information systems, business analytics</dd></div>
               </dl>
             </div>
           </div>
@@ -132,7 +131,7 @@ export default function Home() {
                     <ul className="chips">{p.tags.map((t) => <li key={t}>{t}</li>)}</ul>
                     {p.link && <a className="more" href={p.link} target="_blank" rel="noreferrer">View project <ArrowUpRight size={16} /></a>}
                   </div>
-                  <span className="status">{p.status}</span>
+                  {p.status && <span className="status">{p.status}</span>}
                 </article>
               ))}
             </div>
@@ -143,7 +142,7 @@ export default function Home() {
           <div className="wrap split">
             <h2>Alpha Blink Technologies</h2>
             <div className="prose">
-              <p className="lead">I am the founder of Alpha Blink Technologies, a technology venture in Zambia.</p>
+              <p className="lead">I am the founder of Alpha Blink Technologies, a technology venture in Zambia that I started in {site.companyStarted}.</p>
               <p>It is connected to a bigger ambition: creating innovative digital solutions and contributing to the future of technology.</p>
               <a className="btn dark" href="#contact">Talk about a project</a>
             </div>
