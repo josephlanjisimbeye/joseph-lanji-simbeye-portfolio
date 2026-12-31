@@ -6,7 +6,7 @@
 export const site = {
   name: 'Joseph Lanji Simbeye',
   shortName: 'Joseph Simbeye',
-  otherNames: ['Joseph Simbeye', 'Joseph Mutah Simbeye'], // other names people may search
+  otherNames: ['Joseph Simbeye'], // other names people may search
   role: 'Founder and software developer',
   location: 'Zambia',
   hometown: 'Mufulira, Copperbelt, Zambia',
@@ -22,7 +22,7 @@ export const site = {
 // Your biography, one paragraph per line.
 export const bio = [
   'I’m Joseph Lanji Simbeye, a founder and software developer. I grew up in Mufulira on Zambia’s Copperbelt, and I still live there.',
-  'I studied for a Bachelor of Science in Information Systems and Business Analytics, and I hold certificates in Information Systems and Project Management.',
+  'I am currently studying for a Bachelor of Science in Information Systems and Business Analytics, and I hold certificates in Information Systems and Project Management.',
   'In 2024 I started Alpha Blink Technologies. My projects include accounting information systems, the Sentinel security app and database design work.',
   'I enjoy turning ideas into practical digital products and building systems with people in mind.',
 ];
@@ -49,13 +49,13 @@ export const toolkit = [
 
 export const projects = [
   { name: 'Accounting Information Systems', type: 'Business software', status: '', description: 'Systems for organising financial information, such as accounts, ledgers, transactions and reports.', tags: ['Accounting', 'Information systems'], link: '' },
-  { name: 'Sentinel', type: 'Security application', status: '', description: 'A security app.', tags: ['Security', 'App'], link: '' },
+  { name: 'Sentinel', type: 'Security application', status: '', description: 'A security app that works like antivirus software, built to help protect devices from viruses and other malicious programs.', tags: ['Security', 'Antivirus'], link: '' },
   { name: 'Database design systems', type: 'Data', status: '', description: 'Database design work that structures information so it can be stored and used reliably.', tags: ['Databases', 'System design'], link: '' },
 ];
 
 // Add the school or provider in "place" and the years in "period" when you like.
 export const education: { title: string; place: string; period: string; detail: string }[] = [
-  { title: 'Bachelor of Science in Information Systems and Business Analytics', place: '', period: '', detail: '' },
+  { title: 'Bachelor of Science in Information Systems and Business Analytics', place: '', period: 'Currently studying', detail: '' },
   { title: 'Certificate in Information Systems', place: '', period: '', detail: '' },
   { title: 'Certificate in Project Management', place: '', period: '', detail: '' },
 ];
